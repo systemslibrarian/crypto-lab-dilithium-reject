@@ -224,19 +224,19 @@ app.innerHTML = `
     <h2>Exhibit 5: Comparing Signature Schemes</h2>
     <div class="table-wrap" tabindex="0">
       <table>
-        <caption>Signing characteristics across classical and post-quantum signature schemes. Timing figures are order-of-magnitude estimates for laptop-class hardware; consult library benchmarks for current values.</caption>
+        <caption>Signing characteristics across classical and post-quantum signature schemes. Timing figures are order-of-magnitude estimates for laptop-class hardware. Runtime and timing leakage depend on the implementation. See <a href="https://www.rfc-editor.org/rfc/rfc8032.html#section-8.1">RFC 8032 §8.1</a> and <a href="https://doi.org/10.6028/NIST.FIPS.186-5">FIPS 186-5 §6.4.1</a>.</caption>
         <thead>
           <tr>
-            <th scope="col">Algorithm</th><th scope="col">Sig size</th><th scope="col">Signing</th><th scope="col">Verification</th><th scope="col">Timing var?</th>
+            <th scope="col">Algorithm</th><th scope="col">Sig size</th><th scope="col">Signing</th><th scope="col">Verification</th><th scope="col">Signing behavior</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>Ed25519</td><td>64 B</td><td>~50 us</td><td>~65 us</td><td>No</td></tr>
-          <tr><td>ECDSA P-256</td><td>64 B</td><td>~80 us</td><td>~85 us</td><td>No</td></tr>
-          <tr><td>ML-DSA-65</td><td>3309 B</td><td>Varies (reject loop)</td><td>~95 us</td><td class="warn">Yes (by design)</td></tr>
-          <tr><td>SLH-DSA-128s</td><td>8 KB</td><td>Slow (hash trees)</td><td>Fast</td><td>Yes (trees)</td></tr>
-          <tr><td>FALCON-512</td><td>666 B</td><td>~200 us</td><td>~45 us</td><td>Yes (Gaussian)</td></tr>
-          <tr><td>LMS H10/W8</td><td>1452 B</td><td>~30 us</td><td>~50 us</td><td>No (stateful)</td></tr>
+          <tr><td>Ed25519</td><td>64 B</td><td>~50 us</td><td>~65 us</td><td>No ML-DSA-style rejection loop</td></tr>
+          <tr><td>ECDSA P-256</td><td>64 B</td><td>~80 us</td><td>~85 us</td><td>If a signature component is zero, randomized signing retries and deterministic signing reports failure.</td></tr>
+          <tr><td>ML-DSA-65</td><td>3309 B</td><td>Varies (reject loop)</td><td>~95 us</td><td class="warn">Rejects and resamples candidates</td></tr>
+          <tr><td>SLH-DSA-128s</td><td>8 KB</td><td>Slow (hash trees)</td><td>Fast</td><td>Hash-tree computation</td></tr>
+          <tr><td>FALCON-512</td><td>666 B</td><td>~200 us</td><td>~45 us</td><td>Gaussian sampling</td></tr>
+          <tr><td>LMS H10/W8</td><td>1452 B</td><td>~30 us</td><td>~50 us</td><td>Stateful signing</td></tr>
         </tbody>
       </table>
     </div>

@@ -643,3 +643,14 @@ test('replaying an empty message keeps its trace and refuses invalid seeds', asy
   await message.fill('x'.repeat(200));
   await expect(share).toBeEnabled();
 });
+
+test('the signature comparison describes signing structure separately from timing leakage', async ({ page }) => {
+  await page.goto('.');
+  const table = page.getByRole('table', { name: /Signing characteristics/ });
+  await expect(table.getByRole('columnheader', { name: 'Signing behavior' })).toBeVisible();
+  await expect(table.getByRole('row', { name: /Ed25519/ })).toContainText('No ML-DSA-style rejection loop');
+  const ecdsa = table.getByRole('row', { name: /ECDSA P-256/ });
+  await expect(ecdsa).toContainText('randomized signing retries');
+  await expect(ecdsa).toContainText('deterministic signing reports failure');
+  await expect(table.locator('caption')).toContainText('Runtime and timing leakage depend on the implementation.');
+});
