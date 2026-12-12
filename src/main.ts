@@ -111,7 +111,7 @@ app.innerHTML = `
       </div>
       <aside class="cl-hero-why" aria-label="Why it matters">
         <span class="cl-hero-why-label">WHY IT MATTERS</span>
-        <p class="cl-hero-why-text">Rejection is what keeps a signature statistically independent of the secret key, and it is why signing time varies. That variance is a deliberate safeguard, but it also opens a timing side-channel that implementations must manage.</p>
+        <p class="cl-hero-why-text">ML-DSA creates signatures with a private key; verification uses the public key. Rejection sampling removes secret-dependent bias from candidate responses before publication. Retries make signing time variable, but timing variation alone does not demonstrate private-key leakage. Implementations must protect intermediate computations as well as follow the signing rules.</p>
       </aside>
     </header>
     <div class="hero-tags">
@@ -244,7 +244,7 @@ app.innerHTML = `
 
   <section class="card">
     <h2>Exhibit 6: Is Iteration Count Distinguishable?</h2>
-    <p class="meta">The design intent of FIPS 204 is that the acceptance distribution does not depend on the secret key. The <strong>faithful scenario</strong> measures this on real data: two freshly generated ML-DSA-65 keys each produce a population of real signatures, and their iteration-count CDFs are overlaid — the largest vertical gap is the Kolmogorov–Smirnov statistic, which should stay below the threshold. The <strong>broken scenario</strong> is the positive control: a <em>hypothetical</em> (simulated) implementation whose acceptance probability depends on the secret key. One population comes from it — can you tell which, before the KS test does?</p>
+    <p class="meta">The <strong>faithful scenario</strong> compares iteration-count samples from two freshly generated ML-DSA-65 keys. The largest gap between their empirical CDFs is the Kolmogorov–Smirnov statistic. A result below the threshold means this experiment did not detect a difference; it does not prove key independence or side-channel safety, and finite samples can cross the threshold by chance. The <strong>broken scenario</strong> is a positive control with a <em>hypothetical</em> (simulated) signer whose acceptance probability depends on the secret key. The cryptographic purpose of rejection sampling is described in <a href="https://doi.org/10.6028/NIST.FIPS.204">FIPS 204, §§3.3 and 6.2</a>.</p>
     <div class="controls">
       <label for="ks-mode">Scenario</label>
       <select id="ks-mode" aria-label="Distinguishability scenario">
@@ -303,6 +303,7 @@ app.innerHTML = `
           <li><a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener">FIPS 204</a> — Module-Lattice-Based Digital Signature Standard (§ 6 signing, § 7.3 ExpandMask (Algorithm 34) and SampleInBall (Algorithm 29)).</li>
           <li><a href="https://doi.org/10.1007/978-3-642-10366-7_35" target="_blank" rel="noopener">Lyubashevsky (ASIACRYPT 2009)</a> — &ldquo;Fiat-Shamir with Aborts: Applications to Lattice and Factoring-Based Signatures&rdquo;, the origin of the rejection loop.</li>
           <li><a href="https://pq-crystals.org/dilithium/" target="_blank" rel="noopener">CRYSTALS-Dilithium</a> — the design ML-DSA standardizes.</li>
+          <li><a href="https://ceoeconomy.com/article/lattice-post-quantum-cryptography-explained-ml-kem-ml-dsa" target="_blank" rel="noopener">CEO Economy, Lattice cryptography explained (10 December 2026)</a> — supplied introductory reading. ML-DSA signs data; it does not establish an encryption key or decrypt a message. The reported structured-lattice quantum attack has a different threat model from the implementation timing explored here; see <a href="https://cirg.org/statements/1/" target="_blank" rel="noopener">CIRG’s assessment</a>.</li>
           <li><a href="https://github.com/paulmillr/noble-post-quantum" target="_blank" rel="noopener">@noble/post-quantum</a> — the library that produces the real signatures here. Its own README states &ldquo;The library has not been independently audited yet&rdquo;; it was self-audited at v0.6.1 in April 2026, which is earlier than the version shipped here.</li>
         </ul>
       </div>
