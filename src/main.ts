@@ -111,7 +111,7 @@ app.innerHTML = `
       </div>
       <aside class="cl-hero-why" aria-label="Why it matters">
         <span class="cl-hero-why-label">WHY IT MATTERS</span>
-        <p class="cl-hero-why-text">ML-DSA creates signatures with a private key; verification uses the public key. Rejection sampling removes secret-dependent bias from candidate responses before publication. Retries make signing time variable, but timing variation alone does not demonstrate private-key leakage. Implementations must protect intermediate computations as well as follow the signing rules.</p>
+        <p class="cl-hero-why-text">Quantum computers already exist. ML-DSA runs on ordinary computers and aims to protect signatures even if future machines can forge RSA signatures. Signing uses a private key and verification uses the public key. Rejection sampling removes secret-dependent bias from candidate responses before publication. Retries make signing time variable, but timing variation alone does not demonstrate private-key leakage. Implementations must protect intermediate computations as well as follow the signing rules.</p>
       </aside>
     </header>
     <div class="hero-tags">
