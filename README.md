@@ -150,3 +150,14 @@ MIT — see [LICENSE](LICENSE).
 _Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite._
 
 _"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31_
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **ML-DSA specification.** National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. 2024. [doi:10.6028/NIST.FIPS.204](https://doi.org/10.6028/NIST.FIPS.204). The defining standard for the signing procedure shown in this lab.
+- **SHA-3 and SHAKE component functions.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). The hash and extendable-output function specification used by ML-DSA.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

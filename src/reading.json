@@ -1,0 +1,18 @@
+[
+  {
+    "label": "ML-DSA specification",
+    "citation": "National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. 2024.",
+    "doi": "10.6028/NIST.FIPS.204",
+    "catalogId": "CL11488",
+    "checkedUtc": "2026-12-21",
+    "note": "The defining standard for the signing procedure shown in this lab."
+  },
+  {
+    "label": "SHA-3 and SHAKE component functions",
+    "citation": "National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015.",
+    "doi": "10.6028/NIST.FIPS.202",
+    "catalogId": "CL11472",
+    "checkedUtc": "2026-12-21",
+    "note": "The hash and extendable-output function specification used by ML-DSA."
+  }
+]
