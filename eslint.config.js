@@ -21,5 +21,10 @@ export default tseslint.config(
     files: ['**/*.test.ts'],
     languageOptions: { globals: { ...globals.node } },
   },
+  {
+    // Node scripts, such as the Challenge's mutation check.
+    files: ['scripts/**/*.mjs'],
+    languageOptions: { globals: { ...globals.node } },
+  },
   prettier,
 );

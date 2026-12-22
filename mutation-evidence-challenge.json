@@ -1,0 +1,304 @@
+{
+  "recordedAt": "2026-12-22T11:29:10.300Z",
+  "testFile": "src/challenge/which-signer.test.ts",
+  "sourceSha256": "50593be2817e093fa5863df626afe03133afb4cb1d7a605dd7a10e696ba5a094",
+  "baselineArtifactSha256": "8c5e58a77bb94b24eb1dde8dbd3775aa0169a7bc27e7ffc7c5b4f68ce3bbd0df",
+  "restoredArtifactSha256": "8c5e58a77bb94b24eb1dde8dbd3775aa0169a7bc27e7ffc7c5b4f68ce3bbd0df",
+  "mutations": [
+    {
+      "name": "the opposite answer wins",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "5adc1e68074dbe2dd74454c7e992569494486825f2f897f7d1492f38c5857010",
+      "failedTest": "counts an answer as a win exactly when it equals the hidden bit"
+    },
+    {
+      "name": "every answer wins",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "37def6def065417a771d7bc4bb57054cae2fd40ad8f5b6bce78c54619aed0b35",
+      "failedTest": "counts an answer as a win exactly when it equals the hidden bit"
+    },
+    {
+      "name": "the answer 1 always wins",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "d84fd31662cdd75071af52aaf8acb173e2c8c0172f2768d5473f5fe0276e0ab0",
+      "failedTest": "counts an answer as a win exactly when it equals the hidden bit"
+    },
+    {
+      "name": "the reported hidden bit is the answer",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "20065c8a48cfb4932baa6beea3f06a600f8c33e553d974079e5e84053f355d38",
+      "failedTest": "counts an answer as a win exactly when it equals the hidden bit"
+    },
+    {
+      "name": "the advantage is measured with the wrong bit",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "886996ea45ad4d516f8766908d8871d983562b67021976e89df628d74e90a66c",
+      "failedTest": "counts an answer as a win exactly when it equals the hidden bit"
+    },
+    {
+      "name": "the page decides without the evaluation",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "97dc05e553c18a5215ce5ecc79d31a25681068a7eb13a5e77354efce7c60a112",
+      "failedTest": "counts an answer as a win exactly when it equals the hidden bit"
+    },
+    {
+      "name": "signer 2 is always population A",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "d39af1da48adee158fcc34fe1ea4eca46c47c2c0be9963d724c895284819b9a8",
+      "failedTest": "puts signer 2's population at A for hidden bit 0 and at B for hidden bit 1"
+    },
+    {
+      "name": "the placement is the other way round",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "6b624ac0072e819c4f4b3cfd7f9b4f64adaa617de6c86abc6e0b19a22327d161",
+      "failedTest": "puts signer 2's population at A for hidden bit 0 and at B for hidden bit 1"
+    },
+    {
+      "name": "both lists are one population",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "9c6c3b5b3e303eca2a53a7739bff633166f62cf242dbfd5c98e457087a5f82f8",
+      "failedTest": "puts signer 2's population at A for hidden bit 0 and at B for hidden bit 1"
+    },
+    {
+      "name": "signer 2 is drawn at the faithful rate",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "4ce2eecd08b5387285265d00de806506f6713af81672fa5f08ef93de56a1a23b",
+      "failedTest": "draws signer 2 at the leaky rate in the first exercise and at the faithful rate after the repair"
+    },
+    {
+      "name": "signer 1 is drawn at signer 2's rate",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "71e57d63c81dc338469e4a0a22f234be17335528e5c226529954493217027557",
+      "failedTest": "draws signer 2 at the leaky rate in the first exercise and at the faithful rate after the repair"
+    },
+    {
+      "name": "the repaired signer still leaks",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "cc58e4b4e13a29c500dc368aa853c361ed3729a9350b337800ef6fba9a0c67dc",
+      "failedTest": "draws signer 2 at the leaky rate in the first exercise and at the faithful rate after the repair"
+    },
+    {
+      "name": "the leaky signer does not leak",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "81895ac9d3593c153a70e1ea8446752a6470c3a55ace9b90f972aa1f0b4875ea",
+      "failedTest": "pins the population size, the one call, both rates and the four values that populations() returns"
+    },
+    {
+      "name": "signer 1 uses the ML-DSA-44 rate",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "a32aa7105a4e07561546252767d9795fe422d540ba7180c25f2e3524d2fa53fd",
+      "failedTest": "pins the population size, the one call, both rates and the four values that populations() returns"
+    },
+    {
+      "name": "the leak is half as large",
+      "file": "src/simulated-signer.ts",
+      "artifactSha256": "0089c307d60c83e779318ddc8f25b8245b90fb839d337539f63dad27c5e96d1e",
+      "failedTest": "pins the population size, the one call, both rates and the four values that populations() returns"
+    },
+    {
+      "name": "the leak size changes",
+      "file": "src/simulated-signer.ts",
+      "artifactSha256": "bfb34ef696cd316f390b8ee65e8716ed60fe3a1046ca7bb4614e3172050f7d55",
+      "failedTest": "pins the population size, the one call, both rates and the four values that populations() returns"
+    },
+    {
+      "name": "a signature needs one candidate fewer",
+      "file": "src/simulated-signer.ts",
+      "artifactSha256": "35ddb20f5df87691647fa33f9247f359c7ff992203df3a0489e173c02f971f1b",
+      "failedTest": "turns the fixture's 32-bit words into the fixture's iteration counts with the lab's sampler"
+    },
+    {
+      "name": "the sampler accepts the large words",
+      "file": "src/simulated-signer.ts",
+      "artifactSha256": "b50ec24505d24c6f3ea4f6e629caab27138985abff7bc558c9a05ebb5352c75a",
+      "failedTest": "turns the fixture's 32-bit words into the fixture's iteration counts with the lab's sampler"
+    },
+    {
+      "name": "the sampler divides by 2^31",
+      "file": "src/simulated-signer.ts",
+      "artifactSha256": "6166e8e72d8ddfe345361fbdb0651564173069759fa4df67993b35ff5191a32f",
+      "failedTest": "turns the fixture's 32-bit words into the fixture's iteration counts with the lab's sampler"
+    },
+    {
+      "name": "populations have 100 signatures",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "d9019e9dfdc0aad2bb2afef63e2b760c716ac4bf7b0e8b7943d56c58916a5b7c",
+      "failedTest": "pins the population size, the one call, both rates and the four values that populations() returns"
+    },
+    {
+      "name": "the broken scenario has 500 signatures",
+      "file": "src/simulated-signer.ts",
+      "artifactSha256": "1db235c965706a4d93720d34d961a41e1e7352f30d419d3f1aa63f6d36c19cad",
+      "failedTest": "pins the population size, the one call, both rates and the four values that populations() returns"
+    },
+    {
+      "name": "two calls are allowed",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "8cf5144dda6e68327e8ed58856b703a39857614be85f11cd138abfd1fa9339ac",
+      "failedTest": "pins the population size, the one call, both rates and the four values that populations() returns"
+    },
+    {
+      "name": "the call is not counted",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "b9f835b47959dcdc54fa417a1fc1a40ec8e7a4f880d3fa8eb78d977641caf10a",
+      "failedTest": "stops the game on an argument to populations(), a second call or another answer"
+    },
+    {
+      "name": "the budget is not the call limit",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "78824eb149959d3ac29ed43a37547aed663954f2c759a5d685a88463df59be31",
+      "failedTest": "stops the game on an argument to populations(), a second call or another answer"
+    },
+    {
+      "name": "the hidden bit is always 0",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "8efc3841c4e2a681c9370c242b3bdb420c94a8bc4c11338643cee9367ffc273d",
+      "failedTest": "takes the hidden bit from the lowest bit of one random byte"
+    },
+    {
+      "name": "the hidden bit is the second lowest bit",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "854d3ce069e06a6e81ea99f8aea0f07316f52d1cfb549beb8e59a5b0435f5809",
+      "failedTest": "takes the hidden bit from the lowest bit of one random byte"
+    },
+    {
+      "name": "every game has hidden bit 0",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "4cf92e87f20164fcb7c9191a19277f5002a8e5e19ea8b20d177c05fa8629f59b",
+      "failedTest": "gives every fresh game its own hidden bit from that byte"
+    },
+    {
+      "name": "the coin is flipped before the lists are drawn",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "4b640cc602b880f31b9200952d090a93bde62c7706e98f58e6e348ade6dd1edf",
+      "failedTest": "draws both populations before it flips the coin"
+    },
+    {
+      "name": "the same game is played again and again",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "9834ba38fcc31426946b6fed3fd0eaee2db98f56276f31c39ac075786b96dc79",
+      "failedTest": "draws new populations for every game"
+    },
+    {
+      "name": "populations() discloses the hidden bit",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "c9e473265fa4eccbdfe27c0eacb792045e6285cfe8fdda70ad468fca5f6c755a",
+      "failedTest": "pins the population size, the one call, both rates and the four values that populations() returns"
+    },
+    {
+      "name": "the rates are sent the other way round",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "5988bcdedb7e74c858f0af1577e35fe893e885bac7cfb45424d1214b80c15e2a",
+      "failedTest": "pins the population size, the one call, both rates and the four values that populations() returns"
+    },
+    {
+      "name": "a and b are sent the other way round",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "5607a21d4cac816846b6cb21c3964ff837e8308c008c6c66eb719d9699327f1b",
+      "failedTest": "pins the population size, the one call, both rates and the four values that populations() returns"
+    },
+    {
+      "name": "an argument to populations() is ignored",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "ad251bf6d134d4506fc8e816089b0a3f8b624671f0cd4df89f6b98be431edb16",
+      "failedTest": "stops the game on an argument to populations(), a second call or another answer"
+    },
+    {
+      "name": "an empty list counts as an argument",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "174904c7a730943005228a01c627a754b621e06c47f699adb5d5c4ff7f53caa6",
+      "failedTest": "stops the game on an argument to populations(), a second call or another answer"
+    },
+    {
+      "name": "any number is an answer",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "609495f78dedff16cb5c53e9466eb02914cc7d8a9cb24b0bd7b941b5b73e09b9",
+      "failedTest": "stops the game on an argument to populations(), a second call or another answer"
+    },
+    {
+      "name": "true and false are answers",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "0af75fe9904207dcccc2afd166669f41810ba39b8ea7ea98a0b2484ea668b321",
+      "failedTest": "stops the game on an argument to populations(), a second call or another answer"
+    },
+    {
+      "name": "text is an answer",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "38cff95c5de30cd1afeb1e9706d6ce3ec67c470058e48043cb45682873dfa939",
+      "failedTest": "stops the game on an argument to populations(), a second call or another answer"
+    },
+    {
+      "name": "the message names the population of the answer",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "f2df40945d8112b089028c85bfe54a31f7f46834357b4dc5fd35f995b66f3a59",
+      "failedTest": "explains every outcome in plain words"
+    },
+    {
+      "name": "a lost game is called correct",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "8e8f2244e9fa886dcc41a73c7ba7b406786cd3f8b6e2dc10b6b745203535c17b",
+      "failedTest": "explains every outcome in plain words"
+    },
+    {
+      "name": "the message names the wrong signer",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "00cce25d97f4a638bc251f1aa7dabbca2cf08ebde7898707532f8f3affa427ae",
+      "failedTest": "explains every outcome in plain words"
+    },
+    {
+      "name": "the totals count signatures",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "2b404b51ba1d8fb8535c67c2ef37e172ea958085f80799cdd5c307befb02c412",
+      "failedTest": "explains every outcome in plain words"
+    },
+    {
+      "name": "the message shows total A twice",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "10b3e22a3e3267ba888e525651fa545144cd872f8b499afdf9d35abe0898cc6e",
+      "failedTest": "explains every outcome in plain words"
+    },
+    {
+      "name": "the second exercise plays the leaky game",
+      "file": "src/student-challenge.ts",
+      "artifactSha256": "ccc6834845fd6d04d2a2711a364288b5421011b6bd830e1662d5e2ef77192eec",
+      "failedTest": "plays its own game in each exercise on the page and shows numbers that follow from the constants"
+    },
+    {
+      "name": "the first exercise plays the repaired game",
+      "file": "src/student-challenge.ts",
+      "artifactSha256": "9a3a6fb0f3c81a71e8a0e0c5b9e96609e87a6cd20404fb0a29aa3ae002a17934",
+      "failedTest": "plays its own game in each exercise on the page and shows numbers that follow from the constants"
+    },
+    {
+      "name": "the page shows another difference of the totals",
+      "file": "src/student-challenge.ts",
+      "artifactSha256": "33be3d35dd0c6a0545cb344dd9577d40b858cce719b43787a960194f0f22880b",
+      "failedTest": "plays its own game in each exercise on the page and shows numbers that follow from the constants"
+    },
+    {
+      "name": "the record names the answer's population",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "fac8773bb256e984133144d8e82f222187b3934252dd9045acac8157eb9aaf0e",
+      "failedTest": "keeps a post-game record of the bit, the answer, the rates and both totals"
+    },
+    {
+      "name": "the record shows total A twice",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "a6aa05cf869e6dfa1cec2abbce697be4e139f98156ff54461d9d925830499c59",
+      "failedTest": "keeps a post-game record of the bit, the answer, the rates and both totals"
+    },
+    {
+      "name": "the record names the wrong exercise",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "aa64252a1e66b8482c5e5a60bdb82ff04c44969193dc94ce8a80b1ebc906f4b8",
+      "failedTest": "keeps a post-game record of the bit, the answer, the rates and both totals"
+    },
+    {
+      "name": "the record shows the leaky rate after the repair",
+      "file": "src/challenge/which-signer.ts",
+      "artifactSha256": "f36ed43852d15c29fc40f9d2d6d3830e24627fbc1218db684c3c2c50e4548e9c",
+      "failedTest": "keeps a post-game record of the bit, the answer, the rates and both totals"
+    }
+  ],
+  "allKilled": true
+}

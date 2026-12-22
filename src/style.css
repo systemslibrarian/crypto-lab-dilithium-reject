@@ -130,7 +130,8 @@ body {
 .lab {
   width: min(1180px, 100%);
   margin: 0 auto;
-  padding: 2rem 1rem 4rem;
+  /* The bottom space now sits below the footer, which follows the Challenge outside <main>. */
+  padding: 2rem 1rem 1rem;
   display: grid;
   /* A single-column grid with no `grid-template-columns` is an implicit `auto`
      track, and an `auto` track takes its items' MIN-CONTENT as a floor — so one
@@ -881,7 +882,9 @@ input[type='range'] {
 
 /* ---- Footer ---- */
 .site-footer {
-  margin-top: 0.5rem;
+  /* The footer stands below the Challenge, outside .lab, so it sets the column width itself. */
+  width: min(1180px - 2rem, 100% - 2rem);
+  margin: 1rem auto 4rem;
   padding: 1rem 0.4rem 0;
   border-top: 1px solid var(--line);
   color: var(--muted);
@@ -1324,4 +1327,73 @@ td {
   color: var(--text);
   text-decoration: underline;
   text-underline-offset: 0.12em;
+}
+
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+
+.challenge-callout {
+  /* The shared stylesheet draws this frame with --accent, which this lab does not define. */
+  --accent: var(--cyan);
+  margin: 0 0 1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--cyan);
+  border-radius: 12px;
+  background-color: color-mix(in srgb, var(--cyan) 10%, transparent);
+}
+
+.challenge-callout a {
+  color: var(--text);
+  font-weight: 700;
+  text-underline-offset: 0.18em;
+}
+
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --accent: var(--cyan);
+  --student-accent: var(--cyan);
+  --student-accent-hover: var(--cyan);
+  --student-accent-ink: #04131f;
+  --student-bg: var(--bg-1);
+  --student-bg-raised: var(--bg-2);
+  --student-surface: var(--panel);
+  --student-surface-2: var(--code-bg);
+  --student-surface-3: var(--line);
+  --student-border: var(--line);
+  --student-border-strong: var(--border-strong);
+  --student-text: var(--text);
+  --student-text-dim: var(--iteration-text);
+  --student-text-muted: var(--muted);
+  --student-neutral: var(--muted);
+  --student-neutral-bg: var(--code-bg);
+  --student-warning: var(--gold);
+  --student-warning-bg: color-mix(in srgb, var(--gold) 12%, var(--bg-2));
+  --student-alarm: var(--reject-text);
+  --student-alarm-bg: color-mix(in srgb, var(--reject) 16%, var(--bg-2));
+  --student-alarm-ink: var(--text);
+  --student-ok: var(--accept-text);
+  --student-ok-bg: color-mix(in srgb, var(--accept) 12%, var(--bg-2));
+  --student-ok-ink: var(--text);
+  --student-mono: 'IBM Plex Mono', monospace;
+  --student-display: 'Space Grotesk', 'IBM Plex Sans', sans-serif;
+  box-sizing: border-box;
+  width: min(1180px - 2rem, 100% - 2rem);
+  margin: 0 auto;
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  /* Clears the sticky Crypto Lab bar when a link scrolls the panel into view. */
+  scroll-margin-top: 5rem;
+}
+
+/* Many code fonts draw ->, <= and == as one sign that a beginner cannot type. */
+#challenge,
+#challenge :is(#student-code, input, select, pre, code) {
+  font-variant-ligatures: none;
+}
+
+#challenge pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
 }

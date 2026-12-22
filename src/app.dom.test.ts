@@ -63,7 +63,7 @@ describe('rendered app', () => {
   });
 
   it('renders all seven exhibits', () => {
-    const headings = [...document.querySelectorAll('h2')].map((h) => h.textContent ?? '');
+    const headings = [...document.querySelectorAll('main h2')].map((h) => h.textContent ?? '');
     expect(headings).toHaveLength(7);
     expect(headings[0]).toContain('Watch the Loop');
     expect(headings[2]).toContain('Real Signing Times');

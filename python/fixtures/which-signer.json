@@ -1,0 +1,45 @@
+{
+  "source": "Expected iteration count 5.14 for ML-DSA-65 from the abstract of IACR ePrint 2026/2456 (Kwiatkowski, received 2026-10-12, approved 2026-10-14), so rate_1 = 1/5.14; the leak size 0.06 of Exhibit 6's broken scenario; the sampler rule of the contract (one 32-bit word per candidate, accepted when word / 2^32 < p). Judged texts are written by hand from the contract.",
+  "computed_with": "Python 3 fractions (exact thresholds, rates and the Cantelli bound) and hashlib for the word stream; no code of the lab or of the kit.",
+  "words_made_from": "The first four words are threshold_1 - 1, threshold_1, threshold_2_leaky - 1 and threshold_2_leaky. Then, for i = 0, 1, 2 and so on, the first 4 bytes (big-endian) of SHA-256 of the text 'crypto-lab-dilithium-reject which-signer fixture' followed by i as 4 big-endian bytes.",
+  "expected_iterations_ml_dsa_65": 5.14,
+  "leak_delta": 0.06,
+  "population_size": 1000,
+  "call_limit": 1,
+  "rate_1": 0.19455252918287938,
+  "rate_2_leaky": 0.13455252918287938,
+  "threshold_1": 835596751,
+  "threshold_2_leaky": 577898713,
+  "effective_rate_1": "835596751/4294967296",
+  "effective_rate_2_leaky": "577898713/4294967296",
+  "cantelli_lower_bound": 0.9870207022820464,
+  "words": [
+    835596750, 835596751, 577898712, 577898713, 3827548630, 3548907283, 3921057808, 545094812, 716729919, 2795323369,
+    171270905, 547565453, 229973750, 1373539180, 3649994276, 2631594218, 1542013633, 496601480, 2902729474, 2133750334,
+    2108067112, 2162343458, 3263309119, 1346142425, 3124227970, 3737501142, 1206890231, 2972587694, 1007394984,
+    2635440041, 3205947569, 1354608157, 2481758029, 1386814520, 1176696642, 3972730863, 1433431243, 2583743671,
+    3275872038, 1194218324, 3055286205, 1578432816, 3213334544, 1918786139, 2015561269, 2008002049, 701251121,
+    2472385682, 566347012, 357834115, 2741099447, 3352828616, 3414538057, 2662812316, 395022142, 3289141069, 854442119,
+    1014492173, 3451735088, 1616825247, 3033454840, 4280228843, 997258448, 3188956520, 2608306476, 1159556004,
+    2870323139, 1300972415, 691162595, 3305623617, 752121183, 1384648237, 4078728340, 1786243137, 1289999996, 80831256,
+    1738658035, 136208, 4049133527, 2909256684, 282718569
+  ],
+  "counts_at_rate_1": [1, 2, 1, 4, 1, 2, 1, 1, 5, 29, 2, 1],
+  "counts_at_rate_2_leaky": [3, 5, 3, 1, 1, 5, 31, 1, 5, 21, 2, 3],
+  "judged": {
+    "a": [3, 1, 2, 4],
+    "b": [1, 1, 2, 1],
+    "bit": 0,
+    "solution_answer": 0,
+    "leaky_correct": {
+      "answer": 0,
+      "title": "Correct",
+      "detail": "The hidden bit was 0: population A came from signer 2, the leaky signer. Your program answered 0. Population A needed 10 candidates in total, and population B needed 5."
+    },
+    "repaired_wrong": {
+      "answer": 1,
+      "title": "Wrong population",
+      "detail": "The hidden bit was 0: population A came from signer 2, the repaired signer. Your program answered 1, which names population B. Population A needed 10 candidates in total, and population B needed 5."
+    }
+  }
+}

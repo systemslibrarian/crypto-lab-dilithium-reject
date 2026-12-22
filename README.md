@@ -10,6 +10,8 @@ The demo targets ML-DSA-65 (NIST level 3) by default and uses strict TypeScript 
 
 All signing runs in a **Web Worker** so the UI stays smooth.
 
+A **Python Challenge** at the end of the page turns the broken scenario of Exhibit 6 into an exercise: students write a program that finds the leaky signer's population of iteration counts, measure how often it is right, and then run the same program against the repaired signer (see [Challenge](#challenge-find-the-leaky-signers-population)).
+
 Highlights — **real instrumented cryptography** (see [how it works](#how-this-demo-works-important)):
 
 - **The actual FIPS 204 signing loop, instrumented.** `src/real-sign.ts` vendors [`@noble/post-quantum`](https://www.npmjs.com/package/@noble/post-quantum)'s ML-DSA signing internals with one change: a per-iteration probe. The test suite asserts the probed loop produces **byte-identical signatures** to the untouched library for all three parameter sets.
@@ -71,6 +73,18 @@ Fiat-Shamir with Aborts was introduced by Vadim Lyubashevsky (ASIACRYPT 2009) an
 
 NIST selected Dilithium in 2022, then published FIPS 204 in 2024. The standardized ML-DSA design keeps rejection as a deliberate mechanism to preserve signature security, while implementations must manage the operational and side-channel consequences of variable-time signing loops.
 
+## Challenge: find the leaky signer's population
+
+The Challenge panel after Exhibit 7 lets a student write the attacker in Python, in the page, and measure it over fresh games. It is a **Distinguish** exercise at the **Advanced** level, on the lab's own toy positive control: both signers are the simulated signers of Exhibit 6's broken scenario (`src/simulated-signer.ts`, the code the worker runs), never real ML-DSA keys or signatures.
+
+- **What the program receives.** `def adversary(oracle) -> int` calls `oracle.populations()` once. It returns `a` and `b`, two lists of 1000 iteration counts (how many candidates each signature needed), and `rate_1` and `rate_2`, the acceptance probabilities of signer 1 (faithful, 1/5.14 ≈ 0.1946, the ML-DSA-65 reference value) and signer 2.
+- **The two exercises.** In _The leaky signer_, signer 2 accepts with probability 0.1346 (0.06 lower). In _The repaired signer_, signer 2 accepts as often as signer 1.
+- **What it must return, and the win rule.** A fair hidden bit decides whether signer 2's list is A (bit 0) or B (bit 1). The program returns 0 or 1 and wins when its answer equals the bit. An argument to `populations()`, a second call, another answer, an exception or a timeout ends the run as an error, never as a win or a loss. The panel reports success, the signed advantage 2·success − 1 and a Wilson interval.
+- **Predicted results.** The worked attack compares the two totals; the likelihood ratio between the two cases depends on the lists only through the difference of the totals, so no test of these numbers does better. In the leaky exercise the totals differ by about 2292 with a standard deviation of about 263, so Cantelli's inequality gives a success of at least 98.7%; a Chernoff bound puts a loss below 10⁻¹⁷ per game, so every game is won in practice. In the repaired exercise both lists have the same distribution, so every program wins half of the games on average. The starter (always 0) and the control (the worked attack comparing the number of signatures instead of the totals) also win half.
+- **The Python kit.** The page links `dilithium-reject-python-kit.zip`, built from `python/`: starters, worked solutions, `run_game.py`, an independent standard-library version of the game in `oracle.py`, and its tests. `python/fixtures/which-signer.json` (rates, exact acceptance thresholds of the 32-bit sampler, a word stream with its expected counts, judged texts) was computed with Python `fractions` and `hashlib`, and both the TypeScript tests and the kit tests reproduce it.
+
+The result describes a program against these two simulations. It says nothing about the timing of a real ML-DSA implementation, and a failed attack in the repaired exercise does not prove that a real signer leaks nothing.
+
 ## How to Run Locally
 
 ```bash
@@ -118,7 +132,9 @@ npm install
 npm run dev          # local dev server with hot reload
 npm run build        # type-check + production build to ./dist
 npm run preview      # serve the built bundle
-npm test             # unit tests (vitest)
+npm test             # Python kit tests, then unit tests (vitest)
+npm run test:a11y    # Playwright: accessibility gate, claims and the Challenge (builds first)
+npm run test:challenge-mutations  # deliberate mistakes in the Challenge's game must each fail a test
 npm run lint         # eslint (typescript-eslint)
 npm run format       # prettier --check
 ```
@@ -139,7 +155,22 @@ npm test
 - `src/chart-export.test.ts` — CSV quoting and standalone-SVG serialization.
 - `src/mldsa-primitives.test.ts` — `infinityNorm`, `highBits`/`lowBits` round-trip, `SampleInBall`, `expandMask` ranges, `hintWeight`, and the seedable RNG (same seed ⇒ identical trace).
 - `src/real-timing.test.ts` — the real `ml_dsa65.sign` timing harness returns one non-negative duration per signature.
+- `src/challenge/which-signer.test.ts` — the Challenge game: the fixture's rates, thresholds and word stream through the lab's own sampler, where signer 2's population goes for each hidden bit, the order of the draws and the coin, the rates of both exercises, the win condition, every error and message, the post-game record, and that each exercise on the page plays its own game and shows the right numbers.
+- `python/tests/test_kit.py` — the take-home kit reproduces the same fixture, plays the same games and runs `run_game.py` as a command.
 - `src/app.dom.test.ts` — renders the whole app in jsdom and asserts there are **no serious/critical accessibility violations** (axe-core), that every primary control is wired, and that the guided tour starts, advances, and exits.
+
+## Build & Verify
+
+```bash
+npm ci
+npm run lint && npm run format
+npm test                          # 14 Python kit tests, then 102 Vitest tests in 10 files
+npm run build
+npm run test:a11y                 # 33 Playwright tests: 2 accessibility gate runs, 17 claims, 14 Challenge
+npm run test:challenge-mutations  # 49 deliberate mistakes in the Challenge's game, each caught by its named test
+```
+
+The publishing workflow runs every line above except the mutation check. `npm run test:a11y` runs every spec in `e2e/`, including `e2e/challenge.spec.ts`. The mutation check writes `mutation-evidence-challenge.json`.
 
 ## License
 

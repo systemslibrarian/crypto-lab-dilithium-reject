@@ -10,6 +10,7 @@
 import { collectIterationStatistics, PRESETS, type PresetName } from './instrumented-sign';
 import { measureRealSigningTimes } from './real-timing';
 import { REAL_PRESETS, realInstrumentedSign, type MlDsaPresetName, type RealIterationRecord } from './real-sign';
+import { leakyAcceptance, simulatedPopulation } from './simulated-signer';
 import { distinguishabilityTest, type TimingObservation } from './timing-analysis';
 
 type WorkerRequest =
@@ -130,29 +131,6 @@ async function realIterationPopulation(
 const asObservations = (counts: number[]): TimingObservation[] =>
   counts.map((c, i) => ({ signatureIndex: i, observedTimeMs: 0, inferredIterations: c }));
 
-/** Simulated geometric population at acceptance probability p. */
-async function simulatedPopulation(p: number, n: number, onProgress: (done: number) => void): Promise<number[]> {
-  const counts: number[] = [];
-  for (let i = 0; i < n; i += 1) {
-    let k = 1;
-    // Direct geometric draw — same model as simulateRejectionTrace, minus the
-    // per-iteration record cost, so leak-mode populations build instantly.
-    const buf = new Uint32Array(1);
-    for (;;) {
-      crypto.getRandomValues(buf);
-      if ((buf[0] ?? 0) / 0x100000000 < p) break;
-      k += 1;
-    }
-    counts.push(k);
-    if ((i + 1) % 200 === 0) {
-      onProgress(i + 1);
-      await yieldLoop();
-    }
-  }
-  onProgress(n);
-  return counts;
-}
-
 ctx.onmessage = async (event: MessageEvent<WorkerRequest>) => {
   const msg = event.data;
   try {
@@ -255,7 +233,7 @@ ctx.onmessage = async (event: MessageEvent<WorkerRequest>) => {
       // whose acceptance probability depends on the secret key. Which of A/B
       // is leaky is randomized here and only revealed after the user guesses.
       const honestP = PRESETS[msg.preset].acceptance;
-      const leakyP = Math.max(0.05, honestP - msg.leakDelta);
+      const leakyP = leakyAcceptance(honestP, msg.leakDelta);
       const coin = new Uint8Array(1);
       crypto.getRandomValues(coin);
       const leakyIsA = ((coin[0] ?? 0) & 1) === 1;

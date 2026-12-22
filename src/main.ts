@@ -12,6 +12,8 @@ import { type MlDsaPresetName, type RealIterationRecord } from './real-sign';
 import { downloadChartPng, downloadChartSvg, downloadCsv } from './chart-export';
 import { buildShareUrl, MAX_MESSAGE_LENGTH, MAX_SEED, parseSeed, parseUrlState } from './url-state';
 import { createTour, type TourStep } from './tour';
+import { KS_LEAKY_N, LEAK_DELTA } from './simulated-signer';
+import { mountDilithiumRejectChallenge } from './student-challenge';
 import { ML_DSA_65, randomBytes, randomInt, setSeed } from './mldsa-primitives';
 import {
   type Bin,
@@ -114,6 +116,7 @@ app.innerHTML = `
         <p class="cl-hero-why-text">Quantum computers already exist. Even a fault-tolerant one may be too small or slow for Q-Day, when it could forge signatures for deployed keys such as RSA. ML-DSA runs on ordinary computers and aims to resist such forgeries. Signing uses a private key and verification uses the public key. Rejection sampling removes secret-dependent bias from candidate responses before publication. Retries make signing time variable, but timing variation alone does not demonstrate private-key leakage. Implementations must protect intermediate computations as well as follow the signing rules.</p>
       </aside>
     </header>
+    <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
     <div class="hero-tags">
       <span>FIPS 204 (ML-DSA-65)</span>
       <span>Signing is loop + abort</span>
@@ -309,8 +312,11 @@ app.innerHTML = `
       </div>
     </div>
   </section>
+</main>
 
-  <footer class="site-footer">
+<section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
+
+<footer class="site-footer">
     Real signatures &amp; tamper test by <a href="https://github.com/paulmillr/noble-post-quantum" target="_blank" rel="noopener">@noble/post-quantum</a>${nobleVersion ? ` v${nobleVersion}` : ''}
     · <a href="https://github.com/systemslibrarian/crypto-lab-dilithium-reject/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>
     · <a href="https://github.com/systemslibrarian/crypto-lab-dilithium-reject" target="_blank" rel="noopener">source</a>
@@ -321,7 +327,6 @@ app.innerHTML = `
     · <a href="https://systemslibrarian.github.io/crypto-lab-hybrid-sign/" target="_blank" rel="noopener">crypto-lab-hybrid-sign</a>
     · <a href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/" target="_blank" rel="noopener">crypto-lab-kyber-vault</a>
   </footer>
-</main>
 `;
 
 // --- element refs ---
@@ -1226,8 +1231,6 @@ async function measureRealTimes(): Promise<void> {
 }
 
 const KS_REAL_N = 500;
-const KS_LEAKY_N = 1000;
-const LEAK_DELTA = 0.06;
 
 function renderKsChart(a: number[], b: number[]): void {
   ksChart.innerHTML =
@@ -1657,3 +1660,19 @@ renderRealTiming();
 renderCheckExplanations();
 
 if (urlState.tour) tour.start();
+
+// ---------------------------------------------------------------------------
+// Challenge: the student's own attack in Python
+// ---------------------------------------------------------------------------
+
+const challenge = $<HTMLElement>('#challenge');
+mountDilithiumRejectChallenge(challenge);
+
+// Earlier Challenge links in the Crypto Lab catalog used these two names.
+const openOldLinks = (): void => {
+  if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return;
+  history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+  challenge.scrollIntoView({ block: 'start' });
+};
+openOldLinks();
+window.addEventListener('hashchange', openOldLinks);
