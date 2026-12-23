@@ -111,6 +111,21 @@ app.innerHTML = `
         <h1 class="cl-hero-title">ML-DSA Rejection Sampling</h1>
         <p class="cl-hero-sub">Fiat-Shamir with Aborts · FIPS 204 signing</p>
         <p class="cl-hero-desc">Watch ML-DSA-65 sign for real, iteration by iteration, as each candidate is accepted or rejected against the four norm-bound checks.</p>
+        <div class="hero-details">
+          <div class="hero-tags">
+            <span>FIPS 204 (ML-DSA-65)</span>
+            <span>Signing is loop + abort</span>
+            <span>Security through rejection</span>
+          </div>
+          <p class="sim-note" role="note">
+            <strong>Real instrumented loop.</strong>
+            The iteration trace, the histogram, and the KS test run the <em>actual</em> FIPS 204 signing loop — <code>@noble/post-quantum</code>'s implementation, vendored with a per-iteration probe. Every norm, rejection reason, and κ value is computed from the real y + c·s₁ arithmetic, and the test suite asserts the probed loop still produces <strong>byte-identical signatures</strong> to the untouched library. Only the clearly marked “exploratory p” slider and the “hypothetical leaky signer” scenario are simulations. See the
+            <a href="https://github.com/systemslibrarian/crypto-lab-dilithium-reject#how-this-demo-works-important">README</a> for details.
+          </p>
+          <div class="controls hero-actions">
+            <button id="tour-start" type="button">▶ Start guided tour</button>
+          </div>
+        </div>
       </div>
       <aside class="cl-hero-why" aria-label="Why it matters">
         <span class="cl-hero-why-label">WHY IT MATTERS</span>
@@ -118,22 +133,22 @@ app.innerHTML = `
       </aside>
     </header>
     <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
-    <div class="hero-tags">
-      <span>FIPS 204 (ML-DSA-65)</span>
-      <span>Signing is loop + abort</span>
-      <span>Security through rejection</span>
-    </div>
-    <p class="sim-note" role="note">
-      <strong>Real instrumented loop.</strong>
-      The iteration trace, the histogram, and the KS test run the <em>actual</em> FIPS 204 signing loop — <code>@noble/post-quantum</code>'s implementation, vendored with a per-iteration probe. Every norm, rejection reason, and κ value is computed from the real y + c·s₁ arithmetic, and the test suite asserts the probed loop still produces <strong>byte-identical signatures</strong> to the untouched library. Only the clearly marked “exploratory p” slider and the “hypothetical leaky signer” scenario are simulations. See the
-      <a href="https://github.com/systemslibrarian/crypto-lab-dilithium-reject#how-this-demo-works-important">README</a> for details.
-    </p>
-    <div class="controls hero-actions">
-      <button id="tour-start" type="button">▶ Start guided tour</button>
-    </div>
   </div>
 
-  <section class="card">
+  <nav class="exhibit-strip" aria-label="Exhibits">
+    <ol role="list">
+      <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Watch the Loop</a></li>
+      <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Histogram of Iterations</a></li>
+      <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Real Signing Times (Measured)</a></li>
+      <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Why Each Check Exists</a></li>
+      <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Comparing Signature Schemes</a></li>
+      <li><a class="exhibit-strip-item" href="#exhibit-6"><span class="exhibit-strip-num" aria-hidden="true">06</span> Is Iteration Count Distinguishable?</a></li>
+      <li><a class="exhibit-strip-item" href="#exhibit-7"><span class="exhibit-strip-num" aria-hidden="true">07</span> Symbols &amp; Further Reading</a></li>
+      <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">08</span> Challenge</a></li>
+    </ol>
+  </nav>
+
+  <section class="card" id="exhibit-1">
     <h2>Exhibit 1: Watch the Loop</h2>
     <p class="meta" id="exhibit1-scope">The <strong>Sign Once</strong> and <strong>Step</strong> controls are fixed at ML-DSA-65 and execute the real FIPS 204 rejection loop. Clicking a histogram bar may instead load a separately labelled trace for the histogram's selected preset. Every displayed norm comes from that trace's live arithmetic.</p>
     <div class="controls">
@@ -163,7 +178,7 @@ app.innerHTML = `
     <div id="iteration-feed" class="iteration-feed" role="log" tabindex="0" aria-label="Signing iteration records"></div>
   </section>
 
-  <section class="card">
+  <section class="card" id="exhibit-2">
     <h2>Exhibit 2: Histogram of Iterations</h2>
     <p class="meta" id="iteration-reference"><strong>Reference estimates:</strong> ML-DSA-44 / -65 / -87 average <strong>${(1 / PRESETS['ML-DSA-44'].acceptance).toFixed(2)} / ${(1 / PRESETS['ML-DSA-65'].acceptance).toFixed(2)} / ${(1 / PRESETS['ML-DSA-87'].acceptance).toFixed(2)}</strong> iterations when all four checks are accounted for. <a href="https://eprint.iacr.org/2026/2456" target="_blank" rel="noopener">Kwiatkowski's preprint (received 12 October, approved 14 October 2026)</a> corrects the older Table 1 estimates. <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener">NIST lists potential updates</a>, not a new final FIPS edition. This is a performance correction, not a security break. The histogram below measures this batch; its mean can differ from the reference.</p>
     <p class="meta">Each bar counts <strong>real signatures</strong>: the batch runs the actual instrumented signing loop and records how many candidates each signature needed. Iteration count until acceptance behaves like a <strong>geometric random variable</strong> — each draw is (approximately) an independent trial with the same accept probability — so the bars should track the dotted geometric PMF with mean 1/p̂, where p̂ is <em>measured</em> from the batch. Tip: click a bar to hunt for a real trace of exactly that length.</p>
@@ -201,7 +216,7 @@ app.innerHTML = `
     <div id="reason-breakdown" class="reason-breakdown"></div>
   </section>
 
-  <section class="card">
+  <section class="card" id="exhibit-3">
     <h2>Exhibit 3: Real Signing Times (Measured)</h2>
     <p class="meta"><strong>This one is not simulated.</strong> It calls <code>@noble/post-quantum</code>'s actual <code>ml_dsa65.sign</code> thousands of times and records each call's duration with <code>performance.now()</code>. The right-skewed spread is genuine variable-time signing — longer signatures took more rejection-loop iterations. <em>Caveat:</em> browser timer resolution is coarse and deliberately jittered, and JIT/GC add noise, so read the <strong>shape</strong>, not the absolute milliseconds.</p>
     <div class="controls">
@@ -218,13 +233,13 @@ app.innerHTML = `
     </div>
   </section>
 
-  <section class="card deep-dive">
+  <section class="card deep-dive" id="exhibit-4">
     <h2>Exhibit 4: Why Each Check Exists</h2>
     <p class="meta">Each rejection condition removes signatures that would leak information about the secret key or break verification. Click a check to generate a fresh real ML-DSA-65 signature and inspect its measured value.</p>
     <div class="check-grid" id="check-grid"></div>
   </section>
 
-  <section class="card">
+  <section class="card" id="exhibit-5">
     <h2>Exhibit 5: Comparing Signature Schemes</h2>
     <div class="table-wrap" tabindex="0">
       <table>
@@ -246,7 +261,7 @@ app.innerHTML = `
     </div>
   </section>
 
-  <section class="card">
+  <section class="card" id="exhibit-6">
     <h2>Exhibit 6: Is Iteration Count Distinguishable?</h2>
     <p class="meta">The <strong>faithful scenario</strong> compares iteration-count samples from two freshly generated ML-DSA-65 keys. The largest gap between their empirical CDFs is the Kolmogorov–Smirnov statistic. A result below the threshold means this experiment did not detect a difference; it does not prove key independence or side-channel safety, and finite samples can cross the threshold by chance. The <strong>broken scenario</strong> is a positive control with a <em>hypothetical</em> (simulated) signer whose acceptance probability depends on the secret key. The cryptographic purpose of rejection sampling is described in <a href="https://doi.org/10.6028/NIST.FIPS.204">FIPS 204, §§3.3 and 6.2</a>.</p>
     <div class="controls">
@@ -281,7 +296,7 @@ app.innerHTML = `
     </ul>
   </section>
 
-  <section class="card">
+  <section class="card" id="exhibit-7">
     <h2>Exhibit 7: Symbols &amp; Further Reading</h2>
     <div class="glossary-grid">
       <div class="table-wrap" tabindex="0">
@@ -321,11 +336,14 @@ ${furtherReadingHtml}
 
 ${relatedDemosHtml}
 
-<footer class="site-footer">
+<footer class="scripture-footer">
+  <p class="footer-links">
     Real signatures &amp; tamper test by <a href="https://github.com/paulmillr/noble-post-quantum" target="_blank" rel="noopener">@noble/post-quantum</a>${nobleVersion ? ` v${nobleVersion}` : ''}
     · <a href="https://github.com/systemslibrarian/crypto-lab-dilithium-reject/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>
     · <a href="https://github.com/systemslibrarian/crypto-lab-dilithium-reject" target="_blank" rel="noopener">source</a>
-  </footer>
+  </p>
+  <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+</footer>
 `;
 
 // --- element refs ---
@@ -1675,3 +1693,14 @@ const openOldLinks = (): void => {
 };
 openOldLinks();
 window.addEventListener('hashchange', openOldLinks);
+
+// The exhibit strip underlines the exhibit, or the Challenge, that the reader last jumped to.
+const stripLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item'));
+const markCurrentExhibit = (): void => {
+  for (const link of stripLinks) {
+    if (link.hash === location.hash) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+};
+markCurrentExhibit();
+window.addEventListener('hashchange', markCurrentExhibit);

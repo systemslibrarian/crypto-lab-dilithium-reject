@@ -127,11 +127,17 @@ body {
   top: 12px;
 }
 
-.lab {
+/* The content column. <main>, the Challenge after it, Further reading, Related demos and the footer all share
+   its left and right edges. */
+#app {
+  box-sizing: border-box;
   width: min(1180px, 100%);
   margin: 0 auto;
-  /* The bottom space now sits below the footer, which follows the Challenge outside <main>. */
-  padding: 2rem 1rem 1rem;
+  padding: 0 1rem;
+}
+
+.lab {
+  padding: 2rem 0 1rem;
   display: grid;
   /* A single-column grid with no `grid-template-columns` is an implicit `auto`
      track, and an `auto` track takes its items' MIN-CONTENT as a floor — so one
@@ -220,11 +226,16 @@ body {
   }
 }
 
+/* The tags, the simulation note and the tour button sit in the hero's title block, beside the "Why it matters"
+   box, so that the Challenge callout and then the exhibit strip follow the hero directly. */
+.hero-details {
+  margin-top: 1rem;
+}
+
 .hero-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
-  margin-top: 1rem;
 }
 
 .hero-tags span {
@@ -256,6 +267,88 @@ body {
   border-radius: 4px;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.88em;
+}
+
+/* ---- The exhibit strip ----
+   --strip-line is the cell boundary: the lab's control-border colour, --border-strong, which reaches 3:1 against the
+   page and against a cell, hovered or not. Each cell draws its own top and left line; the list draws the right and
+   bottom edge, so every cell keeps a 3:1 edge. */
+.exhibit-strip {
+  --strip-line: var(--border-strong);
+  margin: 1.25rem 0;
+}
+.exhibit-strip > ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol > li {
+  display: flex;
+}
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: 0.65rem 0.7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.exhibit-strip-num {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+.exhibit-strip-item:hover {
+  background: color-mix(in srgb, var(--cyan) 8%, var(--panel));
+}
+/* The lab's own focus ring (3px gold), drawn inside the cell because the list clips what lies outside it. */
+.exhibit-strip-item:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+}
+.exhibit-strip-item[aria-current='true'] {
+  border-bottom-color: var(--cyan);
+}
+.exhibit-strip-item[aria-current='true'] .exhibit-strip-num {
+  color: var(--cyan);
+}
+@media (max-width: 760px) {
+  .exhibit-strip > ol {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+/* A jump from the strip lands an exhibit just under the sticky Crypto Lab bar (#challenge sets the same margin). */
+.lab > section.card[id^='exhibit-'] {
+  scroll-margin-top: 5rem;
 }
 
 h2 {
@@ -880,22 +973,6 @@ input[type='range'] {
   fill: var(--gold);
 }
 
-/* ---- Footer ---- */
-.site-footer {
-  /* The footer stands below the Challenge, outside .lab, so it sets the column width itself. */
-  width: min(1180px - 2rem, 100% - 2rem);
-  margin: 1rem auto 4rem;
-  padding: 1rem 0.4rem 0;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.85rem;
-  text-align: center;
-}
-
-.site-footer a {
-  color: var(--cyan);
-}
-
 /* ---- Glossary ---- */
 .glossary-grid {
   display: grid;
@@ -1298,56 +1375,91 @@ td {
   }
 }
 
+/* ---- The end of the page: Further reading, Related demos, the scripture footer ---- */
+
 #further-reading,
-#further-reading * {
+.related-demos,
+.scripture-footer {
   box-sizing: border-box;
 }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--panel);
-  color: var(--text);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 {
-  margin-top: 0;
+#further-reading h2,
+.related-demos h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+#further-reading > p {
+  margin: 0 0 0.85rem;
+  color: var(--muted);
+  line-height: 1.55;
 }
 #further-reading ul {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
   padding-left: 1.25rem;
-  list-style: disc;
 }
-#further-reading li + li {
-  margin-top: 0.9rem;
+#further-reading li {
+  line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 #further-reading a {
   color: var(--text);
   text-decoration: underline;
   text-underline-offset: 0.12em;
 }
-/* Related demos follows Further reading in the same column (generated from src/related.json). */
 .related-demos {
-  box-sizing: border-box;
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 0 auto 1.5rem;
-}
-.related-demos h2 {
-  margin: 0 0 0.5rem;
+  margin: 0 0 1.5rem;
 }
 .related-demos ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
+  gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .related-demos a {
+  display: inline-block;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
   color: var(--cyan);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible {
+  border-color: var(--cyan);
+  text-decoration: underline;
+}
+.scripture-footer {
+  margin: 0;
+  padding: 1.25rem 0 2.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  text-align: center;
+}
+.scripture-footer p {
+  margin: 0.35rem 0;
+  line-height: 1.55;
+}
+.footer-links {
+  font-size: 0.85rem;
+}
+.footer-links a {
+  color: var(--cyan);
+}
+@media (max-width: 480px) {
+  #further-reading {
+    padding: 1rem 0.9rem 0.85rem;
+  }
 }
 
 /* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
@@ -1397,8 +1509,7 @@ td {
   --student-mono: 'IBM Plex Mono', monospace;
   --student-display: 'Space Grotesk', 'IBM Plex Sans', sans-serif;
   box-sizing: border-box;
-  width: min(1180px - 2rem, 100% - 2rem);
-  margin: 0 auto;
+  margin: 0;
   padding: 1.2rem;
   border: 1px solid var(--line);
   border-radius: 20px;

@@ -166,12 +166,6 @@ The publishing workflow runs every line above except the mutation check. `npm ru
 
 MIT — see [LICENSE](LICENSE).
 
----
-
-_Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite._
-
-_"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31_
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -187,8 +181,6 @@ The research papers and specifications behind this lab: where each construction 
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
-
 ## Related demos
 
 <!-- BEGIN GENERATED RELATED DEMOS -->
@@ -200,3 +192,11 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+---
+
+_Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite._
+
+_"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31_
