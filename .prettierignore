@@ -5,6 +5,8 @@ package-lock.json
 tmp-*
 # Managed shared-header block — edited via shared-header.html + reapply-header.py
 index.html
+# The shared Further reading generator, kept byte-identical with the other Crypto Lab labs.
+scripts/reading-sync.mjs
 # Shared Challenge files, kept byte-identical with the other Crypto Lab labs.
 scripts/check-challenge-mutations.mjs
 e2e/challenge.spec.ts

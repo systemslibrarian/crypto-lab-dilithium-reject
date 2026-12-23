@@ -3,6 +3,12 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "readingTargets": [
+    {
+      "file": "README.md",
+      "format": "markdown"
+    }
+  ],
   "scripts": {
     "dev": "vite",
     "build": "npm run reading:check && tsc -b && vite build",

@@ -1,11 +1,43 @@
 [
   {
+    "label": "Original Fiat-Shamir with aborts paper",
+    "citation": "Vadim Lyubashevsky. Fiat-Shamir with Aborts: Applications to Lattice and Factoring-Based Signatures. Advances in Cryptology (ASIACRYPT), 2009.",
+    "doi": "10.1007/978-3-642-10366-7_35",
+    "catalogId": "CL15989",
+    "checkedUtc": "2026-12-23",
+    "note": "Introduces Fiat-Shamir with aborts for lattice-based and factoring-based signatures, the abort-and-retry signing that ML-DSA's rejection loop comes from: the loop of Exhibits 1 and 2 and the checks of Exhibit 4."
+  },
+  {
     "label": "ML-DSA specification",
     "citation": "National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. 2024.",
     "doi": "10.6028/NIST.FIPS.204",
     "catalogId": "CL11488",
     "checkedUtc": "2026-12-21",
     "note": "The defining standard for the signing procedure shown in this lab."
+  },
+  {
+    "label": "Key recovery from leaky lattice signatures",
+    "citation": "Phong Q. Nguyen and Oded Regev. Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures. Advances in Cryptology (EUROCRYPT), 2006.",
+    "doi": "10.1007/11761679_17",
+    "catalogId": "CL15464",
+    "checkedUtc": "2026-12-23",
+    "note": "Recovers the secret key of the GGH and NTRU signature schemes by learning a hidden parallelepiped from their signatures, a classic case of signatures that leak the key; Exhibit 4's z check keeps ML-DSA signatures independent of s₁ so that they do not leak in this way."
+  },
+  {
+    "label": "Timing attacks on public-key implementations",
+    "citation": "Paul C. Kocher. Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems. Advances in Cryptology (CRYPTO), 1996.",
+    "doi": "10.1007/3-540-68697-5_9",
+    "catalogId": "CL14517",
+    "checkedUtc": "2026-12-23",
+    "note": "The timing attacks on Diffie-Hellman, RSA and DSS implementations that this lab's timing questions start from: Exhibit 3 measures real signing times, and Exhibit 6 and the Challenge test whether the number of iterations, and with it the signing time, depends on the key."
+  },
+  {
+    "label": "Side-channel key recovery from rejected signatures",
+    "citation": "Yuanyuan Zhou, Weijia Wang, Yiteng Sun and Yu Yu. Rejected Signatures’ Challenges Pose New Challenges: Key Recovery of CRYSTALS-Dilithium via Side-Channel Attacks. IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES), 2025(4), 2025.",
+    "doi": "10.46586/tches.v2025.i4.817-847",
+    "catalogId": "CL1465",
+    "checkedUtc": "2026-12-23",
+    "note": "Recovers the Dilithium private key from the challenges and responses of rejected signatures, extracted from power-consumption traces of an ARM Cortex-M4: the candidates that Exhibit 1 shows being discarded must stay secret too, and the loop's timing is not its only leak."
   },
   {
     "label": "SHA-3 and SHAKE component functions",

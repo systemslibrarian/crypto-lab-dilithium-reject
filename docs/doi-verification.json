@@ -32,6 +32,54 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/202/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.202",
       "note": null
+    },
+    {
+      "catalogId": "CL15989",
+      "doi": "10.1007/978-3-642-10366-7_35",
+      "title": "Fiat-Shamir with Aborts: Applications to Lattice and Factoring-Based Signatures",
+      "authors": ["Vadim Lyubashevsky"],
+      "year": "2009",
+      "venue": "Advances in Cryptology – ASIACRYPT 2009",
+      "publisher": "Springer Science+Business Media",
+      "citation": "Vadim Lyubashevsky. Fiat-Shamir with Aborts: Applications to Lattice and Factoring-Based Signatures. Advances in Cryptology (ASIACRYPT), 2009.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-10366-7_35",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL15464",
+      "doi": "10.1007/11761679_17",
+      "title": "Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures",
+      "authors": ["Phong Q. Nguyễn", "Oded Regev"],
+      "year": "2006",
+      "venue": "Advances in Cryptology – EUROCRYPT 2006",
+      "publisher": "Springer Science+Business Media",
+      "citation": "Phong Q. Nguyen and Oded Regev. Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures. Advances in Cryptology (EUROCRYPT), 2006.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11761679_17",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL14517",
+      "doi": "10.1007/3-540-68697-5_9",
+      "title": "Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems",
+      "authors": ["Paul C. Kocher"],
+      "year": "1996",
+      "venue": "Advances in Cryptology — CRYPTO ’96",
+      "publisher": "Springer Science+Business Media",
+      "citation": "Paul C. Kocher. Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems. Advances in Cryptology (CRYPTO), 1996.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-68697-5_9",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL1465",
+      "doi": "10.46586/tches.v2025.i4.817-847",
+      "title": "Rejected Signatures’ Challenges Pose New Challenges: Key Recovery of CRYSTALS-Dilithium via Side-Channel Attacks",
+      "authors": ["Yuanyuan Zhou", "Weijia Wang", "Yiteng Sun", "Yu Yu"],
+      "year": "2025",
+      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems",
+      "publisher": "International Association for Cryptologic Research",
+      "citation": "Yuanyuan Zhou, Weijia Wang, Yiteng Sun and Yu Yu. Rejected Signatures’ Challenges Pose New Challenges: Key Recovery of CRYSTALS-Dilithium via Side-Channel Attacks. IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES), 2025(4), 2025.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2025.i4.817-847",
+      "checkedUtc": "2026-12-23"
     }
   ]
 }

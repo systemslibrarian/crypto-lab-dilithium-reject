@@ -94,16 +94,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-
-- [crypto-lab-dilithium-seal](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/) — the same ML-DSA primitive applied to signing and document sealing.
-- [crypto-lab-falcon-seal](https://systemslibrarian.github.io/crypto-lab-falcon-seal/) — Falcon (FN-DSA), the other lattice signature NIST **selected**. NIST reports developing a draft of the Falcon-derived FN-DSA standard. NIST lists FIPS 206 as in development.[^fips206]
-- [crypto-lab-sphincs-ledger](https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/) — SLH-DSA (FIPS 205), the hash-based PQC signature alternative.
-- [crypto-lab-hybrid-sign](https://systemslibrarian.github.io/crypto-lab-hybrid-sign/) — composite Ed25519 + ML-DSA-65 signatures for migration.
-- [crypto-lab-kyber-vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) — ML-KEM (FIPS 203), the lattice KEM companion to ML-DSA.
-
-[^fips206]: [NIST IR 8617](https://doi.org/10.6028/NIST.IR.8617) describes the draft development. NIST’s [PQC standardization project](https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization) lists FIPS 206 as in development. Status checked December 2, 2026.
-
 ## How This Demo Works (Important)
 
 **Exhibits 1–3 and the KS faithful scenario are real.** The core of the demo is `src/real-sign.ts`: [`@noble/post-quantum`](https://www.npmjs.com/package/@noble/post-quantum)'s ML-DSA signing internals (MIT), vendored with a per-iteration `onIteration` probe. Nothing that decides acceptance is changed — same SHAKE XOF streams, same NTT arithmetic, same coders, same check order — so the instrumented loop produces **byte-identical signatures** to the untouched library. That claim is enforced in CI: `src/real-sign.test.ts` signs with fixed entropy through both paths and compares the bytes, for ML-DSA-44, -65, and -87.
@@ -186,9 +176,27 @@ _"So whether you eat or drink or whatever you do, do it all for the glory of God
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original Fiat-Shamir with aborts paper.** Vadim Lyubashevsky. Fiat-Shamir with Aborts: Applications to Lattice and Factoring-Based Signatures. Advances in Cryptology (ASIACRYPT), 2009. [doi:10.1007/978-3-642-10366-7_35](https://doi.org/10.1007/978-3-642-10366-7_35). Introduces Fiat-Shamir with aborts for lattice-based and factoring-based signatures, the abort-and-retry signing that ML-DSA's rejection loop comes from: the loop of Exhibits 1 and 2 and the checks of Exhibit 4.
 - **ML-DSA specification.** National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. 2024. [doi:10.6028/NIST.FIPS.204](https://doi.org/10.6028/NIST.FIPS.204). The defining standard for the signing procedure shown in this lab.
+- **Key recovery from leaky lattice signatures.** Phong Q. Nguyen and Oded Regev. Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures. Advances in Cryptology (EUROCRYPT), 2006. [doi:10.1007/11761679_17](https://doi.org/10.1007/11761679_17). Recovers the secret key of the GGH and NTRU signature schemes by learning a hidden parallelepiped from their signatures, a classic case of signatures that leak the key; Exhibit 4's z check keeps ML-DSA signatures independent of s₁ so that they do not leak in this way.
+- **Timing attacks on public-key implementations.** Paul C. Kocher. Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems. Advances in Cryptology (CRYPTO), 1996. [doi:10.1007/3-540-68697-5_9](https://doi.org/10.1007/3-540-68697-5_9). The timing attacks on Diffie-Hellman, RSA and DSS implementations that this lab's timing questions start from: Exhibit 3 measures real signing times, and Exhibit 6 and the Challenge test whether the number of iterations, and with it the signing time, depends on the key.
+- **Side-channel key recovery from rejected signatures.** Yuanyuan Zhou, Weijia Wang, Yiteng Sun and Yu Yu. Rejected Signatures’ Challenges Pose New Challenges: Key Recovery of CRYSTALS-Dilithium via Side-Channel Attacks. IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES), 2025(4), 2025. [doi:10.46586/tches.v2025.i4.817-847](https://doi.org/10.46586/tches.v2025.i4.817-847). Recovers the Dilithium private key from the challenges and responses of rejected signatures, extracted from power-consumption traces of an ARM Cortex-M4: the candidates that Exhibit 1 shows being discarded must stay secret too, and the loop's timing is not its only leak.
 - **SHA-3 and SHAKE component functions.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). The hash and extendable-output function specification used by ML-DSA.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Dilithium Seal](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/)
+- [Falcon Seal](https://systemslibrarian.github.io/crypto-lab-falcon-seal/)
+- [SPHINCS+ Ledger](https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/)
+- [Hybrid Sign](https://systemslibrarian.github.io/crypto-lab-hybrid-sign/)
+- [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/)
+
+<!-- END GENERATED RELATED DEMOS -->
