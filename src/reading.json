@@ -5,7 +5,7 @@
     "doi": "10.1007/978-3-642-10366-7_35",
     "catalogId": "CL15989",
     "checkedUtc": "2026-12-23",
-    "note": "Introduces Fiat-Shamir with aborts for lattice-based and factoring-based signatures, the abort-and-retry signing that ML-DSA's rejection loop comes from: the loop of Exhibits 1 and 2 and the checks of Exhibit 4."
+    "note": "Introduces Fiat-Shamir with aborts for lattice-based and factoring-based signatures, the abort-and-retry signing that ML-DSA's rejection loop comes from: the loop of Exhibits 1 and 2."
   },
   {
     "label": "ML-DSA specification",
@@ -21,7 +21,7 @@
     "doi": "10.1007/11761679_17",
     "catalogId": "CL15464",
     "checkedUtc": "2026-12-23",
-    "note": "Recovers the secret key of the GGH and NTRU signature schemes by learning a hidden parallelepiped from their signatures, a classic case of signatures that leak the key; Exhibit 4's z check keeps ML-DSA signatures independent of s₁ so that they do not leak in this way."
+    "note": "Recovers the secret key of the GGH and NTRU signature schemes by learning a hidden parallelepiped from their signatures, a classic case of signatures that leak the key; Exhibit 4's z check keeps ML-DSA signatures statistically independent of s₁ so that they do not leak in this way."
   },
   {
     "label": "Timing attacks on public-key implementations",
