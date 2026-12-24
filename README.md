@@ -154,7 +154,7 @@ npm test
 ```bash
 npm ci
 npm run lint && npm run format
-npm test                          # 14 Python kit tests, then 102 Vitest tests in 10 files
+npm test                          # 21 Python kit tests, then 102 Vitest tests in 10 files
 npm run build
 npm run test:a11y                 # 33 Playwright tests: 2 accessibility gate runs, 17 claims, 14 Challenge
 npm run test:challenge-mutations  # 49 deliberate mistakes in the Challenge's game, each caught by its named test
