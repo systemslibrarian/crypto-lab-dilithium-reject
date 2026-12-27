@@ -453,14 +453,17 @@ test('the measured timing stats are ordered and the spread is max − min', asyn
 function parseKsVerdict(text: string): { statistic: number; critical: number; exceeds: boolean } {
   const stat = /KS statistic:\s+([\d.]+)/.exec(text);
   const crit = /alpha=[\d.]+ threshold:\s+([\d.]+)/.exec(text);
-  const result = /Result:\s+(exceeds threshold — distinguishable|below threshold — indistinguishable)/.exec(text);
+  const result =
+    /Result:\s+(above threshold — this sample shows a difference|below threshold — this sample shows no difference)/.exec(
+      text,
+    );
   expect(stat, `no KS statistic in output: ${text}`).not.toBeNull();
   expect(crit, `no KS threshold in output: ${text}`).not.toBeNull();
   expect(result, `no KS verdict in output: ${text}`).not.toBeNull();
   return {
     statistic: Number(stat![1]),
     critical: Number(crit![1]),
-    exceeds: result![1] === 'exceeds threshold — distinguishable',
+    exceeds: result![1] === 'above threshold — this sample shows a difference',
   };
 }
 
@@ -479,6 +482,8 @@ test('the KS verdict on real keys follows from the statistic and threshold besid
   expect(exceeds).toBe(statistic > critical);
   expect(text).toContain(exceeds ? 'exceeds the alpha=0.05 critical value' : 'is below the alpha=0.05 critical value');
   expect(text).toContain('each with its own freshly generated secret key');
+  // One finite sample cannot show that two signers are indistinguishable.
+  expect(text).not.toContain('indistinguishable');
 
   // The CDF chart is labelled with the same statistic, and the KS gap marker
   // is drawn on it.
