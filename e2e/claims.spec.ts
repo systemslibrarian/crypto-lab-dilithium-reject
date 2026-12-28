@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 /**
@@ -650,6 +651,8 @@ test('replaying an empty message keeps its trace and refuses invalid seeds', asy
 });
 
 test('the signature comparison describes signing structure separately from timing leakage', async ({ page }) => {
+  await page.setViewportSize({ width: 380, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('.');
   const table = page.getByRole('table', { name: /Signing characteristics/ });
   await expect(table.getByRole('columnheader', { name: 'Signing behavior' })).toBeVisible();
@@ -657,5 +660,14 @@ test('the signature comparison describes signing structure separately from timin
   const ecdsa = table.getByRole('row', { name: /ECDSA P-256/ });
   await expect(ecdsa).toContainText('randomized signing retries');
   await expect(ecdsa).toContainText('deterministic signing reports failure');
+  await expect(ecdsa.getByRole('link', { name: '64 B in raw form' })).toBeVisible();
+  await expect(ecdsa.getByRole('link', { name: 'DER length varies' })).toBeVisible();
+  await expect(table.getByRole('row', { name: /SLH-DSA-128s/ })).toContainText('7,856 B');
+  await expect(table.getByRole('row', { name: /FALCON-512/ })).toContainText('666 B padded; compressed length varies');
   await expect(table.locator('caption')).toContainText('Runtime and timing leakage depend on the implementation.');
+  const scan = await new AxeBuilder({ page })
+    .include('#exhibit-5')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(scan.violations).toEqual([]);
 });
