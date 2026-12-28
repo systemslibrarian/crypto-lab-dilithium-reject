@@ -1259,7 +1259,7 @@ function verdictLines(verdict: KsVerdict): string[] {
   return [
     `KS statistic:    ${verdict.ksStatistic.toFixed(4)}`,
     `alpha=${verdict.alpha} threshold: ${verdict.criticalValue.toFixed(4)}`,
-    `Result:          ${verdict.exceedsCritical ? 'above threshold — this sample shows a difference' : 'below threshold — this sample shows no difference'}`,
+    `Result:          ${verdict.exceedsCritical ? 'above threshold — this test detects a difference' : 'below threshold — this test does not detect a difference'}`,
   ];
 }
 

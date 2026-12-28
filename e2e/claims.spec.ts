@@ -454,7 +454,7 @@ function parseKsVerdict(text: string): { statistic: number; critical: number; ex
   const stat = /KS statistic:\s+([\d.]+)/.exec(text);
   const crit = /alpha=[\d.]+ threshold:\s+([\d.]+)/.exec(text);
   const result =
-    /Result:\s+(above threshold — this sample shows a difference|below threshold — this sample shows no difference)/.exec(
+    /Result:\s+(above threshold — this test detects a difference|below threshold — this test does not detect a difference)/.exec(
       text,
     );
   expect(stat, `no KS statistic in output: ${text}`).not.toBeNull();
@@ -463,7 +463,7 @@ function parseKsVerdict(text: string): { statistic: number; critical: number; ex
   return {
     statistic: Number(stat![1]),
     critical: Number(crit![1]),
-    exceeds: result![1] === 'above threshold — this sample shows a difference',
+    exceeds: result![1] === 'above threshold — this test detects a difference',
   };
 }
 
